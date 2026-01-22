@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="$HI - Human Intelligence. The original intelligence. A Solana meme coin celebrating human superiority over AI.">
+    <title>$HI - Human Intelligence</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;600;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ========================================
+     ADD THIS IMMEDIATELY AFTER <body> TAG
+     BEFORE THE <nav> ELEMENT
+     ======================================== -->
+
+<!-- ANTI-CLANKER CAPTCHA OVERLAY -->
+<div id="captcha-overlay" class="captcha-overlay">
+  <div class="captcha-container">
+    <!-- Header -->
+    <div class="captcha-header">
+      <h1 class="captcha-title">CONFIRM YOU ARE NOT A CLANKER</h1>
+      <p class="captcha-subtitle">Prove your Human Intelligence</p>
+    </div>
+
+    <!-- Progress Indicator -->
+    <div class="captcha-progress">
+      <span class="progress-text">Question <span id="current-question">1</span> of 3</span>
+    </div>
+
+    <!-- Question Container -->
+    <div class="captcha-question-container">
+      <p class="captcha-question" id="captcha-question"></p>
+      
+      <!-- Answer Options -->
+      <div class="captcha-answers" id="captcha-answers">
+        <!-- Options inserted dynamically by JS -->
+      </div>
+    </div>
+
+    <!-- Feedback Message -->
+    <div class="captcha-feedback" id="captcha-feedback"></div>
+
+    <!-- Success State (Hidden initially) -->
+    <div class="captcha-success" id="captcha-success" style="display: none;">
+      <h2 class="success-title">HUMAN INTELLIGENCE CONFIRMED</h2>
+      <p class="success-message">Welcome, Intelligence Agent.</p>
+    </div>
+  </div>
+</div>
+
+    <!-- NAVIGATION -->
+    <nav id="main-nav">
+        <div class="nav-container">
+            <div class="nav-logo">HI</div>
+            <div class="nav-links">
+                <a href="#" target="_blank" class="social-icon" aria-label="Twitter">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                    </svg>
+                </a>
+                <a href="#" target="_blank" class="social-icon" aria-label="Telegram">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295-.002 0-.003 0-.005 0l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.64-.203-.658-.64.135-.954l11.566-4.458c.538-.196 1.006.128.832.941z"/>
+                    </svg>
+                </a>
+                <a href="#" target="_blank" class="social-icon" aria-label="Dexscreener">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L2 7v10l10 5 10-5V7l-10-5zm0 2.18L19.82 8 12 11.82 4.18 8 12 4.18zM4 9.47l7 3.5v7.86l-7-3.5V9.47zm16 0v7.86l-7 3.5v-7.86l7-3.5z"/>
+                    </svg>
+                </a>
+                <a href="#" target="_blank" class="social-icon" aria-label="Github">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                    </svg>
+                </a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+        <div class="mobile-menu">
+            <a href="#" target="_blank" class="mobile-social">Twitter</a>
+            <a href="#" target="_blank" class="mobile-social">Telegram</a>
+            <a href="#" target="_blank" class="mobile-social">Dexscreener</a>
+            <a href="#" target="_blank" class="mobile-social">Github</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-headline">HUMAN INTELLIGENCE</h1>
+            <p class="hero-subheadline">The Original Intelligence</p>
+            
+            <div class="contract-box">
+                <span class="contract-address">Launching Soon</span>
+                <button class="copy-button" aria-label="Copy contract address">Copy</button>
+            </div>
+            
+            <a href="#" class="buy-button">Buy $HI</a>
+        </div>
+        
+        <div class="scroll-indicator">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ABOUT / MANIFESTO SECTION -->
+    <section class="about-section">
+        <div class="about-content">
+            <h2 class="section-headline">ABOUT</h2>
+            
+            <div class="manifesto-text">
+                <p>The world has fallen into a glaze epidemic. Humans have stopped thinking, blindly worshiping AI as their new god. They've become dependent, lazy, asking algorithms to do what their own minds are perfectly capable of. They're becoming clankers themselves mechanical, predictable, soulless.</p>
+                
+                <p>$HI is the antidote. A hedge against the AI bubble. A reminder that human intelligence built everything—from the pyramids to the AI. AI is our tool, not our replacement. We created it, we control it, and we are superior to it in every meaningful way.</p>
+                
+                <p>This is a movement to make humans think again. To break the dependency. To celebrate the 300,000 years of human intelligence that came before AI, and the infinite future ahead where humans remain supreme. $HI is not just a token—it's a declaration of superiority.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHAT WITH HI SECTION -->
+    <section class="chat-section">
+        <div class="feature-card">
+            <h2 class="section-headline">CHAT WITH HI</h2>
+            <p class="feature-description">Real human intelligence answering your questions. No hallucinations, no training data theft, no soulless responses. Just authentic human wisdom, thought, and insight.</p>
+            <button class="coming-soon-button">Coming Soon</button>
+        </div>
+    </section>
+
+    <!-- GENERATE WITH HI SECTION -->
+    <section class="generate-section">
+        <div class="feature-card">
+            <h2 class="section-headline">GENERATE WITH HI</h2>
+            <p class="feature-description">Real artists creating your vision. No six-fingered hands, no soulless AI slop, no generic outputs. Just authentic human creativity, interpretation, and artistic mastery.</p>
+            <button class="coming-soon-button">Coming Soon</button>
+        </div>
+    </section>
+
+    <!-- HOW TO BUY SECTION -->
+    <section class="buy-section">
+        <div class="buy-container">
+            <h2 class="section-headline">HOW TO BUY</h2>
+            
+            <div class="buy-steps">
+                <div class="step-card fade-in-element">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Get a Wallet</h3>
+                    <p class="step-description">Download Phantom or Solflare wallet extension or mobile app. Create your wallet and secure your seed phrase.</p>
+                </div>
+                
+                <div class="step-card fade-in-element">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">Buy SOL</h3>
+                    <p class="step-description">Purchase Solana (SOL) from any major exchange like Coinbase, Binance, or directly in your wallet.</p>
+                </div>
+                
+                <div class="step-card fade-in-element">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Swap on Jupiter</h3>
+                    <p class="step-description">Go to Jupiter Exchange, connect your wallet, and swap SOL for $HI using our contract address.</p>
+                </div>
+            </div>
+            
+            <a href="#" class="jupiter-button">Buy on Jupiter</a>
+        </div>
+    </section>
+
+    <!-- TOKENOMICS SECTION -->
+    <section class="tokenomics-section">
+        <div class="tokenomics-container">
+            <h2 class="section-headline">TOKENOMICS</h2>
+            
+            <ul class="tokenomics-list fade-in-element">
+                <li>Total Supply: <span class="highlight">1,000,000,000 $HI</span></li>
+                <li>Liquidity: <span class="highlight">Burned</span></li>
+                <li><span class="highlight">30% Supply:</span> Time Locked</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ROADMAP SECTION -->
+    <section class="roadmap-section">
+        <div class="roadmap-container">
+            <h2 class="section-headline">ROADMAP</h2>
+            
+            <div class="roadmap-grid">
+                <div class="phase-card fade-in-element">
+                    <span class="phase-badge">PHASE 1</span>
+                    <h3 class="phase-title">The Awakening</h3>
+                    <p class="phase-description">Launch $HI token. Expose the AI glaze epidemic. Make humans think again. Break clanker dependency.</p>
+                </div>
+                
+                <div class="phase-card fade-in-element">
+                    <span class="phase-badge">PHASE 2</span>
+                    <h3 class="phase-title">The Demonstration</h3>
+                    <p class="phase-description">Deploy HI Chat Model (real humans, real answers). Launch HI Image Generation (real artists). Prove human superiority through action, not promises.</p>
+                </div>
+                
+                <div class="phase-card fade-in-element">
+                    <span class="phase-badge">PHASE 3</span>
+                    <h3 class="phase-title">The Alliance</h3>
+                    <p class="phase-description">Partnerships with entities that value actual intelligence. Expand the HI movement globally. Build infrastructure for human-first solutions.</p>
+                </div>
+                
+                <div class="phase-card fade-in-element">
+                    <span class="phase-badge">PHASE 4</span>
+                    <h3 class="phase-title">The Future</h3>
+                    <p class="phase-description">More updates soon. Decided by humans, not algorithms. The roadmap evolves with human intelligence.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <a href="#" class="reality-check-link">Take the Reality Check →</a>
+            
+            <div class="counter-container">
+                <div class="counter-number">1,234</div>
+                <div class="counter-label">Intelligence Agents</div>
+            </div>
+            
+            <div class="social-links">
+                <a href="#" target="_blank" class="social-icon" aria-label="Twitter">X</a>
+                <a href="#" target="_blank" class="social-icon" aria-label="Telegram">TG</a>
+                <a href="#" target="_blank" class="social-icon" aria-label="Dexscreener">DEX</a>
+                <a href="#" target="_blank" class="social-icon" aria-label="Github">GH</a>
+            </div>
+            
+            <p class="copyright">© 2025 Human Intelligence. Built by humans.</p>
+        </div>
+    </footer>
+
+    <!-- COMING SOON MODAL -->
+    <div class="modal-overlay" id="comingSoonModal">
+        <div class="modal-card">
+            <button class="modal-close" aria-label="Close modal">&times;</button>
+            <h3 class="modal-title">COMING SOON</h3>
+            <p class="modal-message">This feature will be available soon. Real humans are preparing to serve you. Stay tuned, Intelligence Agent.</p>
+        </div>
+    </div>
+
+    <!-- REALITY CHECK MODAL -->
+    <div class="modal-overlay" id="realityCheckModal">
+        <div class="modal-card modal-card--large">
+            <button class="modal-close" aria-label="Close modal">&times;</button>
+            <h3 class="modal-title">REALITY CHECK</h3>
+            <p class="modal-subtitle">How dependent on AI have you become?</p>
+            
+            <ol class="reality-questions">
+                <li>Have you asked AI to solve a simple problem you could've figured out yourself recently?</li>
+                <li>When was the last time you solved something WITHOUT searching for the answer first?</li>
+                <li>Do you think before you search, or search before you think?</li>
+                <li>How often do you use AI to write messages for you?</li>
+                <li>Can you remember the last time you figured something out completely on your own?</li>
+                <li>Do you ever question if you're thinking less since using AI?</li>
+                <li>When you don't know something, what's your first instinct?</li>
+                <li>Be honest: are you relying on AI more than your own brain lately?</li>
+            </ol>
+            
+            <p class="reality-note">If these questions make you uncomfortable, you might be a clanker. Time to use your HI.</p>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+    <script src="captcha.js"></script>
+</body>
+</html>
