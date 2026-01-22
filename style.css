@@ -208,12 +208,12 @@ a:hover {
    REPLACE THIS IMAGE MANUALLY
    ======================================== */
 .hero-section {
-    background-image: url('hero-thinker.png');
+    background-image: url('hero-thinker.PNG');
     /* 
      * Image description: The Thinker statue (bronze) positioned on LEFT side
      * Dark background on RIGHT side for text
      * Aspect ratio: 1536x1024
-     * Replace 'hero-thinker.png' with actual file path
+     * Replace 'hero-thinker.PNG' with actual file path
      */
     background-size: cover;
     background-position: center left;
@@ -355,12 +355,12 @@ a:hover {
    REPLACE THIS IMAGE MANUALLY
    ======================================== */
 .about-section {
-    background-image: url('about-socrates.png');
+    background-image: url('about-socrates.PNG');
     /* 
      * Image description: Socrates statue (marble) positioned on RIGHT side
      * Dark background on LEFT side for text
      * Aspect ratio: 1536x1024
-     * Replace 'about-socrates.png' with actual file path
+     * Replace 'about-socrates.PNG' with actual file path
      */
     background-size: cover;
     background-position: center right;
@@ -417,11 +417,11 @@ a:hover {
    ======================================== */
 .chat-section,
 .generate-section {
-    background-image: url('chat-background.png');
+    background-image: url('chat-background.PNG');
     /* 
      * Image description: Dark textured background (no statue, centered content)
      * Aspect ratio: 1536x1024
-     * Replace 'chat-background.png' with actual file path
+     * Replace 'chat-background.PNG' with actual file path
      */
     background-size: cover;
     background-position: center;
